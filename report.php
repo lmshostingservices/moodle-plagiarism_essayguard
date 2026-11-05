@@ -165,7 +165,7 @@ $status = [
     'globaldisabled' => !$pluginenabled,
     'cmdisabled'     => $pluginenabled && !$cmenabled,
     'notunlocked'    => $pluginenabled && !$unlockok,
-    'settingsurl'    => (new moodle_url('/admin/settings.php', ['section' => 'plagiarismsettingessayguard']))->out(false),
+    'settingsurl'    => (new moodle_url('/plagiarism/essayguard/settings.php'))->out(false),
 ];
 
 // Stat cards. A student is "not assessed" when none of their records captured any typing activity.

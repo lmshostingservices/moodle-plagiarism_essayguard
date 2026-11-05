@@ -17,7 +17,9 @@
 {{!
     @template plagiarism_essayguard/disclosure
 
-    Notice shown to students above a monitored submission form.
+    Notice shown to students above a monitored submission form. The full notice starts
+    closed: one line saying monitoring is on, with a "How this activity is monitored"
+    toggle that opens the detail.
 
     Context variables required for this template:
     * concise - Whether to show the one-sentence form with no heading.
@@ -31,13 +33,25 @@
         ]
     }
 }}
-<div class="essayguard-disclosure{{#concise}} essayguard-disclosure-concise{{/concise}}" role="note">
+{{#concise}}
+<div class="essayguard-disclosure essayguard-disclosure-concise" role="note">
     <div class="essayguard-disclosure-body">
-        {{^concise}}
-        <h3 class="essayguard-disclosure-heading">{{#str}}disclosure_heading, plagiarism_essayguard{{/str}}</h3>
-        {{/concise}}
         {{#paragraphs}}
             <p>{{text}}</p>
         {{/paragraphs}}
     </div>
 </div>
+{{/concise}}
+{{^concise}}
+<details class="essayguard-disclosure essayguard-disclosure-collapsible">
+    <summary class="essayguard-disclosure-summary">
+        <span class="essayguard-disclosure-heading">{{#str}}disclosure_heading, plagiarism_essayguard{{/str}}</span>
+        <span class="essayguard-disclosure-toggle">{{#str}}disclosure_toggle, plagiarism_essayguard{{/str}}</span>
+    </summary>
+    <div class="essayguard-disclosure-body">
+        {{#paragraphs}}
+            <p>{{text}}</p>
+        {{/paragraphs}}
+    </div>
+</details>
+{{/concise}}

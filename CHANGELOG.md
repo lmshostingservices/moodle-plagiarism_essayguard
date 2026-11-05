@@ -1,5 +1,23 @@
 # Changelog
 
+## 2.0.2 - 2026-11-05
+
+Version: `2026110500`. No database changes.
+
+### Fixed
+
+- **"Section error!" when opening the settings.** The status panel on the class report and the
+  rescore page linked to `admin/settings.php?section=plagiarismsettingessayguard`, a section that
+  does not exist. Plagiarism plugins have their own settings page, so the links now go to
+  `/plagiarism/essayguard/settings.php`.
+
+### Changed
+
+- **The full student notice starts closed.** Students see one line, "Writing authenticity
+  monitoring is active in this activity", with a "How this activity is monitored" link that
+  opens the full notice. The wording is unchanged and it is all in the page for screen
+  readers. The concise notice is unchanged.
+
 ## 2.0.1 - 2026-10-28
 
 **Essay Guard now works in AI Advent Speaking and Writing.** Version: `2026102900`. No

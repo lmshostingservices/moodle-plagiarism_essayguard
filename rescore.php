@@ -370,7 +370,7 @@ $data = [
     'statusok'       => $pluginenabled && $unlockok,
     'statusdisabled' => !$pluginenabled,
     'statuslocked'   => $pluginenabled && !$unlockok,
-    'settingsurl'    => (new moodle_url('/admin/settings.php', ['section' => 'plagiarismsettingessayguard']))->out(false),
+    'settingsurl'    => (new moodle_url('/plagiarism/essayguard/settings.php'))->out(false),
     'error'          => $results['error'] ?? null,
     'rundone'        => $rundone,
     'hasattempts'    => !empty($quizattempts),

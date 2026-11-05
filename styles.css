@@ -1855,6 +1855,70 @@ body.dark .essayguard-badge-dot-unmeasured {
     align-items: center;
 }
 
+/* Full notice starts closed: one line plus a "How this activity is monitored" toggle. */
+.essayguard-disclosure-collapsible {
+    display: block;
+    position: relative;
+    padding: 9px 14px 9px 41px;
+}
+
+.essayguard-disclosure-collapsible::before {
+    position: absolute;
+    top: 10px;
+    left: 14px;
+    width: 16px;
+    height: 16px;
+}
+
+.essayguard-disclosure-summary {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 4px 12px;
+    cursor: pointer;
+    list-style: none;
+}
+
+.essayguard-disclosure-summary::-webkit-details-marker {
+    display: none;
+}
+
+.essayguard-disclosure-summary .essayguard-disclosure-heading {
+    margin: 0;
+}
+
+.essayguard-disclosure-toggle {
+    font-size: 0.8125rem;
+    color: #1a73e8;
+    text-decoration: underline;
+}
+
+.essayguard-disclosure-toggle::after {
+    content: "";
+    display: inline-block;
+    width: 0.45em;
+    height: 0.45em;
+    margin-left: 0.4em;
+    border-right: 2px solid currentColor;
+    border-bottom: 2px solid currentColor;
+    transform: rotate(-45deg);
+    transition: transform 0.15s ease;
+}
+
+.essayguard-disclosure-collapsible[open] .essayguard-disclosure-toggle::after {
+    transform: translateY(-0.15em) rotate(45deg);
+}
+
+.essayguard-disclosure-summary:focus-visible {
+    outline: 2px solid #1a73e8;
+    outline-offset: 2px;
+    border-radius: 4px;
+}
+
+.essayguard-disclosure-collapsible .essayguard-disclosure-body {
+    margin-top: 8px;
+}
+
 /* --- Compared with earlier work ----------------------------------------- */
 
 .essayguard-trend-heading {
