@@ -14,6 +14,10 @@
 // You should have received a copy of the GNU General Public License
 // along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
 
+// The sibling classes/pluginclass_standalone.php declares the same class name as a fallback;
+// lib.php loads exactly one of the two files per request, so they never collide at runtime.
+// phpcs:disable Generic.Classes.DuplicateClassName.Found
+
 /**
  * EssayGuard plagiarism plugin class — Path B (extends plagiarism_plugin).
  *
