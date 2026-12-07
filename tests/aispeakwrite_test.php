@@ -21,6 +21,7 @@ defined('MOODLE_INTERNAL') || die();
 global $CFG;
 require_once(__DIR__ . '/fixtures/essayguard_test_helper.php');
 
+#[\PHPUnit\Framework\Attributes\CoversClass(\plagiarism_essayguard\observer::class)]
 /**
  * V2.0.1: AI Advent Speaking and Writing (mod_aispeakwrite) integration.
  *
@@ -33,7 +34,6 @@ require_once(__DIR__ . '/fixtures/essayguard_test_helper.php');
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  * @covers     \plagiarism_essayguard\observer
  */
-#[\PHPUnit\Framework\Attributes\CoversClass(\plagiarism_essayguard\observer::class)]
 final class aispeakwrite_test extends \advanced_testcase {
     use \essayguard_test_helper;
 

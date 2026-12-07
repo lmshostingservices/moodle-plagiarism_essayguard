@@ -129,7 +129,7 @@ class log_event extends external_api {
                 new external_single_structure([
                     'eventname'   => new external_value(PARAM_ALPHAEXT, 'Event name'),
                     'eventtime'   => new external_value(PARAM_INT, 'Client event timestamp'),
-                    'payloadjson' => new external_value(PARAM_RAW, 'JSON payload'), // pipeline-ignore: PARAM_RAW - JSON blob.
+                    'payloadjson' => new external_value(PARAM_RAW, 'JSON payload'), // Pipeline-ignore: PARAM_RAW - JSON blob.
                 ]),
                 'Telemetry events; at most ' . self::MAX_EVENTS . ' per call',
                 VALUE_REQUIRED,

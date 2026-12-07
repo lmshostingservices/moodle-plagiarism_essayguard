@@ -18,6 +18,7 @@ namespace plagiarism_essayguard;
 
 use plagiarism_essayguard\local\service\fingerprint;
 
+#[\PHPUnit\Framework\Attributes\CoversClass(\plagiarism_essayguard\local\service\fingerprint::class)]
 /**
  * Tests for the student writing-baseline engine.
  *
@@ -29,7 +30,6 @@ use plagiarism_essayguard\local\service\fingerprint;
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  * @covers     \plagiarism_essayguard\local\service\fingerprint
  */
-#[\PHPUnit\Framework\Attributes\CoversClass(\plagiarism_essayguard\local\service\fingerprint::class)]
 final class fingerprint_test extends \advanced_testcase {
     /** @var int The student the fixtures belong to. */
     public const USERID = 4242;

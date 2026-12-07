@@ -18,6 +18,7 @@ namespace plagiarism_essayguard;
 
 use plagiarism_essayguard\local\service\linguistic;
 
+#[\PHPUnit\Framework\Attributes\CoversClass(\plagiarism_essayguard\local\service\linguistic::class)]
 /**
  * Unit tests for the linguistic metric scaffold.
  *
@@ -31,7 +32,6 @@ use plagiarism_essayguard\local\service\linguistic;
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  * @covers     \plagiarism_essayguard\local\service\linguistic
  */
-#[\PHPUnit\Framework\Attributes\CoversClass(\plagiarism_essayguard\local\service\linguistic::class)]
 final class linguistic_test extends \advanced_testcase {
     /**
      * Text shorter than the twenty-character floor is not analysed at all.

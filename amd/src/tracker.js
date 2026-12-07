@@ -38,8 +38,8 @@ define(['core/ajax'], function(Ajax) {
         burstStart: null,
         inBurst: false,
         pauseThreshold: 2000,
-        flushing: false,      // FIX-EG-FLUSH-LOSS: guards against concurrent flushes
-        flushPromise: null,   // FIX-EG-FLUSH-LOSS: shared promise for in-flight flush
+        flushing: false, // FIX-EG-FLUSH-LOSS: guards against concurrent flushes
+        flushPromise: null, // FIX-EG-FLUSH-LOSS: shared promise for in-flight flush
         // v1.2.219: init() re-entry guard + timer handles so the three setInterval
         // timers can actually be stopped. See init().
         initialised: false,
@@ -66,7 +66,7 @@ define(['core/ajax'], function(Ajax) {
         return Date.now();
     };
 
-    // v1.2.219: Hard ceilings on the client queue.
+    // V1.2.219: Hard ceilings on the client queue.
     //
     // MAX_QUEUE: the queue was unbounded. Every failed flush rolled its batch back into
     // the queue and the next flush retried the whole thing, so a student who lost
@@ -81,7 +81,7 @@ define(['core/ajax'], function(Ajax) {
     var MAX_QUEUE = 5000;
     var MAX_BATCH = 500;
 
-    // v1.2.219: The flush .catch used to be an empty block — a failing flush was
+    // V1.2.219: The flush .catch used to be an empty block — a failing flush was
     // completely invisible, in the browser and in support. Failures are now reported to
     // the console (once every 10 failures after the first, so a long offline stretch does
     // not spam it) and counted on state so the count is inspectable.
@@ -101,7 +101,7 @@ define(['core/ajax'], function(Ajax) {
     var enqueue = function(eventname, payload) {
         payload = payload || {};
         state.queue.push({
-            // v1.2.220: monotonic sequence number. The flush commit used to splice by
+            // V1.2.220: monotonic sequence number. The flush commit used to splice by
             // INDEX, which assumed nothing else could touch the front of the queue - an
             // assumption the v1.2.219 drop-oldest broke. Identity lets the commit remove
             // exactly what was sent.
@@ -110,7 +110,7 @@ define(['core/ajax'], function(Ajax) {
             eventtime: nowMs(),
             payloadjson: JSON.stringify(payload),
         });
-        // v1.2.219: Bound the queue. Drop from the front (oldest first).
+        // V1.2.219: Bound the queue. Drop from the front (oldest first).
         if (state.queue.length > MAX_QUEUE) {
             var overflow = state.queue.length - MAX_QUEUE;
             state.queue.splice(0, overflow);
@@ -136,12 +136,12 @@ define(['core/ajax'], function(Ajax) {
         }
         state.flushing = true;
 
-        // v1.2.219: Chunk the flush. Previously the whole queue went in one call, which
+        // V1.2.219: Chunk the flush. Previously the whole queue went in one call, which
         // the server (log_event::MAX_EVENTS) now rejects outright above 500 events —
         // a backlog would have wedged permanently, retrying a payload that could never
         // be accepted. Each flush sends at most MAX_BATCH; the timer picks up the rest.
         var batchLen = Math.min(state.queue.length, MAX_BATCH);
-        var batch = state.queue.slice(0, batchLen); // snapshot without removing
+        var batch = state.queue.slice(0, batchLen); // Snapshot without removing
 
         // v1.2.220: `seq` is a CLIENT-ONLY field used to commit by identity. It is not in
         // log_event::execute_parameters(), and Moodle's external API rejects a structure
@@ -174,8 +174,12 @@ define(['core/ajax'], function(Ajax) {
             // 100 events that were never transmitted. Silent telemetry loss, at exactly the
             // moment the server is unreachable and the data matters most.
             var sentSeq = {};
-            for (var i = 0; i < batch.length; i++) { sentSeq[batch[i].seq] = true; }
-            state.queue = state.queue.filter(function(e) { return !sentSeq[e.seq]; });
+            for (var i = 0; i < batch.length; i++) {
+                sentSeq[batch[i].seq] = true;
+            }
+            state.queue = state.queue.filter(function(e) {
+                return !sentSeq[e.seq];
+            });
             state.flushFailures = 0;
             return result;
         }).catch(function(err) {
@@ -300,7 +304,7 @@ define(['core/ajax'], function(Ajax) {
             return;
         }
         if (node.dataset.essayguardQslot) {
-            return; // already cached
+            return; // Already cached
         }
         // Priority 1: .que container / alternative container ids / data-slot
         var qs = extractQslot(node);
@@ -327,7 +331,6 @@ define(['core/ajax'], function(Ajax) {
     };
 
 
-
     var bindField = function(field) {
         if (!field || field.dataset.essayguardBound === '1') {
             return;
@@ -336,8 +339,8 @@ define(['core/ajax'], function(Ajax) {
         // DIAG-EG-BIND (v1.2.145): Confirm which field is being monitored.
         // Contenteditable elements have no value, so fall through to textContent.
         var hasValue = (field.value !== null && field.value !== undefined);
-        state.lastLengths.set(field,
-            hasValue ? field.value.length : (field.textContent ? field.textContent.length : 0));
+        var textLength = field.textContent ? field.textContent.length : 0;
+        state.lastLengths.set(field, hasValue ? field.value.length : textLength);
 
         // FIX-EG-QSLOT-LOCKTIME (v1.2.89): capture qslot once at bind time so events
         // fired before dataset resolves are not tagged qslot=0. Priority: data-essayguard-qslot,
@@ -357,13 +360,13 @@ define(['core/ajax'], function(Ajax) {
             enqueue(eventname, payload);
         };
 
-        // v1.2.36: Per-field telemetry state — prevents inter-question contamination.
-        var _fieldLastKeyTime     = null;    // replaces shared state.lastKeyTime
-        var _fieldCursorMoves     = 0;       // replaces shared state.cursorMoves
-        var _fieldWindowWordCount = 0;       // replaces shared state.windowWordCount
-        var _fieldWindowStartTime = nowMs(); // replaces shared state.windowStartTime
-        var _fieldWordCount       = null;    // cached word count, see PERF-EG-WORDCOUNT
-        var _fieldWordCountAt     = 0;       // when that cache was last refreshed
+        // V1.2.36: Per-field telemetry state — prevents inter-question contamination.
+        var _fieldLastKeyTime = null; // Replaces shared state.lastKeyTime
+        var _fieldCursorMoves = 0; // Replaces shared state.cursorMoves
+        var _fieldWindowWordCount = 0; // Replaces shared state.windowWordCount
+        var _fieldWindowStartTime = nowMs(); // Replaces shared state.windowStartTime
+        var _fieldWordCount = null; // Cached word count, see PERF-EG-WORDCOUNT
+        var _fieldWordCountAt = 0; // When that cache was last refreshed
 
         field.addEventListener('focus', function() {
             eq('focus', {sessionms: nowMs() - state.sessionStart});
@@ -470,6 +473,7 @@ define(['core/ajax'], function(Ajax) {
             }
         });
 
+        // eslint-disable-next-line complexity -- one handler measures every kind of input event.
         field.addEventListener('input', function(e) {
             var previous = state.lastLengths.get(field) || 0;
             // FIX-EG-CLEARED-FIELD (v1.3.0): `field.value || field.textContent` treated
@@ -660,7 +664,7 @@ define(['core/ajax'], function(Ajax) {
      */
     var isTypedAnswerField = function(node) {
         if (!node || typeof node.closest !== 'function') {
-            return true; // iframe body or element without .closest  -  allow
+            return true; // Iframe body or element without .closest  -  allow
         }
         var que = node.closest('.que');
         if (!que) {
@@ -674,7 +678,7 @@ define(['core/ajax'], function(Ajax) {
         // instead of class="que qtype_essay ..." — the qtype_ prefix is absent.
         var hasEssayClass = Array.from(que.classList).some(function(c) {
             return c === 'qtype_essay' || c.indexOf('qtype_essay') === 0
-                || c === 'essay'       || c.indexOf('essay') === 0;
+                || c === 'essay' || c.indexOf('essay') === 0;
         });
         var result = hasEssayClass || que.classList.contains('qtype_shortanswer')
             || que.classList.contains('shortanswer');
@@ -682,6 +686,126 @@ define(['core/ajax'], function(Ajax) {
             // DIAG-EG-QTYPE (v1.2.145): Log the rejection so devs can see why a field was skipped.
         }
         return result;
+    };
+
+    /**
+     * Quiz question slot for a paste into a TinyMCE editor.
+     *
+     * FIX-EG-QUE-QSLOT (v1.2.74): prefer data-essayguard-qslot (from the .que container
+     * id) over the name-regex fallback.
+     *
+     * FIX-EG-PASTE-QSLOT-RETRY (v1.2.86): if qslot is still 0, re-run extractQslot on the
+     * outer iframe node. scan() caches qslot once at DOM-ready, but on Moodle 4.x/TinyMCE 6
+     * pages the .que container or question-{id} element may be rendered after the initial
+     * scan (AMD deferred, lazy grids). Retrying here captures qslot for the paste even if
+     * the cache missed it.
+     *
+     * FIX-EG-PASTE-QSLOT-NAME-RETRY (v1.2.88): if .que container detection failed but
+     * essayguardName was mirrored to the outer node by bindTinyMCENode, extract the slot
+     * from the name regex. This covers themes where no .que / question-N container exists
+     * but the hidden textarea still uses the standard q{attempt}:{slot}_answer naming
+     * convention.
+     *
+     * @param {HTMLIFrameElement} outerNode Outer TinyMCE <iframe> in the main document.
+     * @param {HTMLElement} pasteBody The iframe's body element.
+     * @returns {Number} The slot, or 0 if it cannot be found.
+     */
+    var tinyMCEPasteQslot = function(outerNode, pasteBody) {
+        var pasteSlot = parseInt(
+            (pasteBody && pasteBody.dataset.essayguardQslot) || '0', 10);
+        if (pasteSlot) {
+            return pasteSlot;
+        }
+        var pasteName = (pasteBody && pasteBody.dataset.essayguardName) || '';
+        var slotM2 = pasteName.match(/:(\d+)[_:]/);
+        pasteSlot = slotM2 ? parseInt(slotM2[1], 10) : 0;
+        if (pasteSlot) {
+            return pasteSlot;
+        }
+        try {
+            var retrySlot = extractQslot(outerNode);
+            if (retrySlot > 0) {
+                if (pasteBody) {
+                    pasteBody.dataset.essayguardQslot = String(retrySlot);
+                }
+                return retrySlot;
+            }
+        } catch (_) {
+            // The outer document is not reachable: try the mirrored name below.
+        }
+        try {
+            var outerName = (outerNode && outerNode.dataset.essayguardName) || '';
+            var outerNameM = outerName ? outerName.match(/:(\d+)[_:]/) : null;
+            if (outerNameM) {
+                if (pasteBody) {
+                    pasteBody.dataset.essayguardQslot = outerNameM[1];
+                }
+                return parseInt(outerNameM[1], 10);
+            }
+        } catch (_) {
+            // The node is gone: record the paste without a slot.
+        }
+        return 0;
+    };
+
+    /**
+     * Name of the textarea a TinyMCE iframe edits.
+     *
+     * V1.2.32: resolved from the iframe id first. FIX-EG-TINYMCE-QSLOT-SCOPE (v1.2.62): if
+     * that fails (e.g. TinyMCE uses a different id naming scheme), the textarea is looked
+     * for within the nearest Moodle quiz question container (.que). This avoids a
+     * document-wide fallback that would return Q1's textarea for every editor on a
+     * multi-question page.
+     *
+     * @param {HTMLIFrameElement} node Outer TinyMCE <iframe> in the main document.
+     * @returns {String} The textarea name, or '' if none was found.
+     */
+    var tinyMCETextareaName = function(node) {
+        var textareaId = (node.id || '').replace(/_ifr$/, '');
+        if (textareaId) {
+            var textarea = document.getElementById(textareaId);
+            if (textarea && textarea.name) {
+                return textarea.name;
+            }
+        }
+        try {
+            var tmQueContainer = node.closest('.que')
+                || node.closest('[id^="question-"]')
+                || node.closest('.formulation');
+            if (tmQueContainer) {
+                var tmTextarea = tmQueContainer.querySelector('textarea[name*=":"]');
+                if (tmTextarea && tmTextarea.name) {
+                    return tmTextarea.name;
+                }
+            }
+        } catch (_) {
+            // No usable container: the caller carries on without a name.
+        }
+        return '';
+    };
+
+    /**
+     * Cache the quiz question slot on a TinyMCE iframe body.
+     *
+     * FIX-EG-QUE-QSLOT (v1.2.74): node (the <iframe>) is in the outer document where
+     * .closest('.que') works. The body element is inside the iframe and cannot use
+     * closest() across the frame boundary, so the qslot is derived from the outer iframe
+     * node and stored on the body for use in event handlers. Falls back to the textarea
+     * name already stored on the body.
+     *
+     * @param {HTMLIFrameElement} node Outer TinyMCE <iframe> in the main document.
+     * @param {HTMLElement} body The iframe's body element.
+     */
+    var cacheTinyMCEQslot = function(node, body) {
+        var tmQslot = extractQslot(node);
+        if (tmQslot > 0) {
+            body.dataset.essayguardQslot = String(tmQslot);
+            return;
+        }
+        var tmNameM = (body.dataset.essayguardName || '').match(/:(\d+)[_:]/);
+        if (tmNameM) {
+            body.dataset.essayguardQslot = tmNameM[1];
+        }
     };
 
     /**
@@ -709,6 +833,7 @@ define(['core/ajax'], function(Ajax) {
      *
      * @param {HTMLIFrameElement} node Outer TinyMCE <iframe> in the main document.
      */
+    // eslint-disable-next-line complexity -- each step guards a different TinyMCE re-initialisation case.
     var bindTinyMCENode = function(node) {
         if (!node) {
             return; // Invalid node.
@@ -740,38 +865,15 @@ define(['core/ajax'], function(Ajax) {
             }
         }
         try {
-            var doc  = node.contentDocument;
+            var doc = node.contentDocument;
             var body = doc && doc.body;
             // DIAG-EG-TMCE-BODY (v1.2.145): Show whether the iframe body is accessible.
             if (body) {
-                // v1.2.32: Resolve the quiz question slot from the TinyMCE iframe id.
                 if (!body.dataset.essayguardName) {
-                    var iframeId = node.id || '';
-                    var textareaId = iframeId.replace(/_ifr$/, '');
-                    if (textareaId) {
-                        var textarea = document.getElementById(textareaId);
-                        if (textarea && textarea.name) {
-                            body.dataset.essayguardName = textarea.name;
-                        }
+                    var tmName = tinyMCETextareaName(node);
+                    if (tmName) {
+                        body.dataset.essayguardName = tmName;
                     }
-                }
-                // FIX-EG-TINYMCE-QSLOT-SCOPE (v1.2.62): If the id-based lookup above
-                // failed (e.g. TinyMCE uses a different id naming scheme), try to find
-                // the associated textarea within the nearest Moodle quiz question
-                // container (.que). This avoids a document-wide fallback that would
-                // return Q1's textarea for every editor on a multi-question page.
-                if (!body.dataset.essayguardName) {
-                    try {
-                        var tmQueContainer = node.closest('.que')
-                            || node.closest('[id^="question-"]')
-                            || node.closest('.formulation');
-                        if (tmQueContainer) {
-                            var tmTextarea = tmQueContainer.querySelector('textarea[name*=":"]');
-                            if (tmTextarea && tmTextarea.name) {
-                                body.dataset.essayguardName = tmTextarea.name;
-                            }
-                        }
-                    } catch (_) {}
                 }
                 // FIX-EG-NAME-OUTERNODE-SYNC (v1.2.88): Mirror essayguardName to the
                 // outer <iframe> node so the paste-time retry can access it from
@@ -785,15 +887,7 @@ define(['core/ajax'], function(Ajax) {
                 // across the frame boundary, so we derive the qslot here using the
                 // outer iframe node and store it on the body for use in event handlers.
                 if (!body.dataset.essayguardQslot) {
-                    var tmQslot = extractQslot(node); // node = outer <iframe>
-                    if (tmQslot > 0) {
-                        body.dataset.essayguardQslot = String(tmQslot);
-                    } else if (body.dataset.essayguardName) {
-                        var tmNameM = body.dataset.essayguardName.match(/:(\d+)[_:]/);
-                        if (tmNameM) {
-                            body.dataset.essayguardQslot = tmNameM[1];
-                        }
-                    }
+                    cacheTinyMCEQslot(node, body);
                 }
                 // FIX-EG-QTYPE-FILTER: node is the <iframe> in the outer DOM  -
                 // check its .que ancestor to skip non-typing question types.
@@ -862,8 +956,8 @@ define(['core/ajax'], function(Ajax) {
                     // in bindField() never fires. Add a doc-level capture handler that fires
                     // BEFORE TinyMCE's paste plugin, logs the event, and shows the banner
                     // anchored to the outer iframe element (not inside the invisible iframe).
-                    var outerNode = node; // closure over the .tox iframe DOM element
-                    var pasteBody = body;  // closure over the iframe body
+                    var outerNode = node; // Closure over the .tox iframe DOM element
+                    var pasteBody = body; // Closure over the iframe body
                     doc.addEventListener('paste', function(e) {
                         var cd = e.clipboardData || window.clipboardData;
                         var text = cd ? cd.getData('text/plain') : '';
@@ -877,50 +971,7 @@ define(['core/ajax'], function(Ajax) {
                         //
                         // FIX-EG-QUE-QSLOT (v1.2.74): prefer data-essayguard-qslot
                         // (from .que container id) over the name-regex fallback.
-                        var pasteSlot = parseInt(
-                            (pasteBody && pasteBody.dataset.essayguardQslot) || '0', 10);
-                        if (!pasteSlot) {
-                            var pasteName = (pasteBody && pasteBody.dataset.essayguardName) || '';
-                            var slotM2 = pasteName.match(/:(\d+)[_:]/);
-                            pasteSlot = slotM2 ? parseInt(slotM2[1], 10) : 0;
-                        }
-                        // FIX-EG-PASTE-QSLOT-RETRY (v1.2.86): if qslot is still 0,
-                        // re-run extractQslot on the outer iframe node. scan() caches
-                        // qslot once at DOM-ready, but on Moodle 4.x/TinyMCE 6 pages
-                        // the .que container or question-{id} element may be rendered
-                        // after the initial scan (AMD deferred, lazy grids). Retrying
-                        // here captures qslot for the paste even if the cache missed it.
-                        if (!pasteSlot) {
-                            try {
-                                var retrySlot = extractQslot(outerNode);
-                                if (retrySlot > 0) {
-                                    pasteSlot = retrySlot;
-                                    if (pasteBody) {
-                                        pasteBody.dataset.essayguardQslot = String(retrySlot);
-                                    }
-                                }
-                            } catch (_) {}
-                        }
-                        // FIX-EG-PASTE-QSLOT-NAME-RETRY (v1.2.88): if .que container
-                        // detection failed but essayguardName was mirrored to the outer
-                        // node by bindTinyMCENode, extract the slot from the name regex.
-                        // This covers themes where no .que / question-N container exists
-                        // but the hidden textarea still uses the standard
-                        // q{attempt}:{slot}_answer naming convention.
-                        if (!pasteSlot) {
-                            try {
-                                var outerName = (outerNode && outerNode.dataset.essayguardName) || '';
-                                if (outerName) {
-                                    var outerNameM = outerName.match(/:(\d+)[_:]/);
-                                    if (outerNameM) {
-                                        pasteSlot = parseInt(outerNameM[1], 10);
-                                        if (pasteBody) {
-                                            pasteBody.dataset.essayguardQslot = outerNameM[1];
-                                        }
-                                    }
-                                }
-                            } catch (_) {}
-                        }
+                        var pasteSlot = tinyMCEPasteQslot(outerNode, pasteBody);
                         var pastePayload = {
                             insertlen: text.length,
                             insertwords: words,
@@ -952,7 +1003,7 @@ define(['core/ajax'], function(Ajax) {
                         // student pastes and immediately submits produce paste_events=0 in
                         // the DB and are wrongly scored MEDIUM instead of HIGH.
                         flush();
-                    }, true); // capture  -  fires before TinyMCE's paste intercept
+                    }, true); // Capture  -  fires before TinyMCE's paste intercept
                 }
             }
         } catch (e) {
@@ -970,6 +1021,7 @@ define(['core/ajax'], function(Ajax) {
         ];
 
         selectors.forEach(function(selector) {
+            // eslint-disable-next-line complexity -- one pass applies every exclusion rule to a candidate field.
             document.querySelectorAll(selector).forEach(function(node) {
                 // FIX-EG-AITUTOR-EXCLUDE (v1.2.77): Skip textareas whose id matches
                 // known non-essay UI elements.  The AI Course Format injects an AI Tutor
@@ -987,7 +1039,7 @@ define(['core/ajax'], function(Ajax) {
                 if (node.getAttribute && node.getAttribute('data-essayguard') === 'off') {
                     return;
                 }
-                // v1.2.32: For Atto contenteditable divs, detect the quiz question slot
+                // V1.2.32: For Atto contenteditable divs, detect the quiz question slot
                 // from the hidden textarea inside the same .editor_atto_wrap container.
                 //
                 // FIX-EG-ATTO-QSLOT-SCOPE (v1.2.62): The previous implementation fell back
@@ -1211,8 +1263,9 @@ define(['core/ajax'], function(Ajax) {
      * @param {{risklevel: string, score100: number}} data
      * @param {HTMLElement} [fieldOverride] Field to anchor the badge to.
      */
+    // eslint-disable-next-line complexity -- each branch is a different badge placement fallback.
     var injectRiskBadge = function(data, fieldOverride) {
-        // v1.2.219: This is now the student-facing degradation path, and it is load-bearing.
+        // V1.2.219: This is now the student-facing degradation path, and it is load-bearing.
         // finalize_attempt and log_event return risklevel ONLY to a caller holding
         // plagiarism/essayguard:viewreport; a student gets risklevel: ''. An empty
         // risklevel therefore means "you are not entitled to see this", and the correct
@@ -1223,7 +1276,7 @@ define(['core/ajax'], function(Ajax) {
             return;
         }
 
-        // v1.2.38 FIX-EG-BADGE-MULTI: Derive slot from server result (qslot) so
+        // V1.2.38 FIX-EG-BADGE-MULTI: Derive slot from server result (qslot) so
         // each question's badge has a unique DOM id. If no qslot in response, fall
         // back to 'main' (single-question context).
         var slot = data.qslot !== undefined ? data.qslot : 'main';
@@ -1244,7 +1297,7 @@ define(['core/ajax'], function(Ajax) {
             try {
                 sessionStorage.setItem(BADGE_STORAGE_KEY, JSON.stringify(data));
             } catch (_) {
-                // sessionStorage unavailable (private browsing, etc.) - degrade silently.
+                // SessionStorage unavailable (private browsing, etc.) - degrade silently.
             }
             // FIX-EG-BADGE-DEDUP (v1.2.64): Do NOT inject the aggregate badge inline.
             // Injecting qslot=0 results inline anchors to the first bound field (same
@@ -1272,7 +1325,7 @@ define(['core/ajax'], function(Ajax) {
             };
             sessionStorage.setItem(BADGE_PERQ_STORAGE_KEY, JSON.stringify(perqMap));
         } catch (_) {
-            // sessionStorage unavailable - degrade silently; inline badge still injects below.
+            // SessionStorage unavailable - degrade silently; inline badge still injects below.
         }
 
         var badge = buildBadgeEl(data, slot);
@@ -1344,9 +1397,15 @@ define(['core/ajax'], function(Ajax) {
 
             if (perqMap && typeof perqMap === 'object') {
                 var slots = Object.keys(perqMap)
-                    .map(function(s) { return parseInt(s, 10); })
-                    .filter(function(s) { return s > 0; })
-                    .sort(function(a, b) { return a - b; });
+                    .map(function(s) {
+                        return parseInt(s, 10);
+                    })
+                    .filter(function(s) {
+                        return s > 0;
+                    })
+                    .sort(function(a, b) {
+                        return a - b;
+                    });
                 if (slots.length > 0) {
                     var listEl = document.createElement('div');
                     listEl.className = 'essayguard-toast-perq';
@@ -1469,7 +1528,7 @@ define(['core/ajax'], function(Ajax) {
         var parts = [];
         document.querySelectorAll('[data-essayguard-bound="1"]').forEach(function(field) {
             if (isEditorBackingField(field)) {
-                return; // v1.2.221: already collected from its editor iframe below.
+                return; // V1.2.221: already collected from its editor iframe below.
             }
             var text = (field.value || field.textContent || '').trim();
             if (text.length > 0) {
@@ -1551,7 +1610,9 @@ define(['core/ajax'], function(Ajax) {
                             return;
                         }
                         btn.dataset.egBtnBound = '1';
-                        btn.addEventListener('click', function() { egLastBtn = btn; }, true);
+                        btn.addEventListener('click', function() {
+                            egLastBtn = btn;
+                        }, true);
                     });
                 };
                 bindSubmitButtons();
@@ -1600,7 +1661,7 @@ define(['core/ajax'], function(Ajax) {
                     // Text snapshots captured now (sync, before any async work):
                     var fieldSnapshots = [];
                     document.querySelectorAll('[data-essayguard-bound="1"]').forEach(function(field) {
-                        // v1.2.221: skip a rich editor's hidden backing textarea - its
+                        // V1.2.221: skip a rich editor's hidden backing textarea - its
                         // content is collected from the editor iframe below. Submitting both
                         // halved vocab_diversity and pushed honest students toward MEDIUM.
                         if (isEditorBackingField(field)) {
@@ -1688,7 +1749,9 @@ define(['core/ajax'], function(Ajax) {
                     // already expect a short delay before the "attempt submitted" page loads.
                     Promise.race([
                         drainQueue(10000),
-                        new Promise(function(resolve) { setTimeout(resolve, 10000); }),
+                        new Promise(function(resolve) {
+                            setTimeout(resolve, 10000);
+                        }),
                     ]).then(function() {
                         // Phase 2 — events are guaranteed in DB (or flush deadline elapsed).
                         // Run finalizeAttempt for the inline badge with its own sub-deadline.
@@ -1704,8 +1767,12 @@ define(['core/ajax'], function(Ajax) {
                         perFieldPromises.push(finalizeAttempt(aggregateText, 0));
                         return Promise.race([
                             Promise.allSettled(perFieldPromises),
-                            new Promise(function(resolve) { setTimeout(resolve, 5000); }),
+                            new Promise(function(resolve) {
+                                setTimeout(resolve, 5000);
+                            }),
                         ]);
+                    }).catch(function() {
+                        // Scoring is best effort: the form is submitted below either way.
                     }).finally(function() {
                         form.dataset.egIntercepted = 'done';
                         if (typeof form.requestSubmit === 'function') {
@@ -1735,7 +1802,7 @@ define(['core/ajax'], function(Ajax) {
      * @param {Object} config  {cmid, attemptkey, flushinterval, maxburstchars}
      */
     var init = function(config) {
-        // v1.2.219: RE-ENTRY GUARD.
+        // V1.2.219: RE-ENTRY GUARD.
         // init() created three setInterval timers and registered a beforeunload handler,
         // none of which were ever tracked or cleared. A second init() call — which Moodle
         // does whenever js_call_amd runs twice on a page (a fragment reload, a second
@@ -1757,10 +1824,12 @@ define(['core/ajax'], function(Ajax) {
         // attribute to know whether to ask, and waits for done() or its own timeout.
         document.documentElement.setAttribute('data-essayguard-active', '1');
         document.addEventListener('essayguard:drain', function(e) {
-            var done = (e && e.detail && typeof e.detail.done === 'function') ? e.detail.done : function() {
+            var finish = (e && e.detail && typeof e.detail.done === 'function') ? e.detail.done : function() {
                 return undefined;
             };
-            drainQueue(4500).then(done, done);
+            drainQueue(4500).then(finish, finish).catch(function() {
+                // The host's own callback failed; it has its own timeout to fall back on.
+            });
         });
 
         // DIAG-EG-INIT (v1.2.145): First thing logged — confirms AMD module loaded and init() was called.
@@ -1825,7 +1894,7 @@ define(['core/ajax'], function(Ajax) {
         setTimeout(hookTinyMCEApi, 1000);
         setTimeout(hookTinyMCEApi, 3000);
 
-        // v1.2.219: Keep every timer handle so they can be cleared. Previously all three
+        // V1.2.219: Keep every timer handle so they can be cleared. Previously all three
         // were fire-and-forget setInterval() calls that ran for the lifetime of the
         // document — including after the student had submitted and moved on, and
         // including any duplicate set created by a second init().
@@ -1842,7 +1911,7 @@ define(['core/ajax'], function(Ajax) {
         };
         startTimers();
 
-        // v1.2.219: Stop the timers when the page goes away. Without this, a bfcache
+        // V1.2.219: Stop the timers when the page goes away. Without this, a bfcache
         // restore or a long-lived SPA-style page kept polling the DOM every 2 seconds
         // forever.
         var stopTimers = function() {
@@ -1895,7 +1964,7 @@ define(['core/ajax'], function(Ajax) {
             // Events may still be lost in that case, but it is no worse than before.
             if (typeof navigator !== 'undefined' && typeof navigator.sendBeacon === 'function' &&
                     typeof M !== 'undefined' && M.cfg && M.cfg.sesskey && M.cfg.wwwroot) {
-                // v1.2.219: Send at most MAX_BATCH events, and only the most recent ones.
+                // V1.2.219: Send at most MAX_BATCH events, and only the most recent ones.
                 // sendBeacon() silently returns false once the body exceeds the UA's limit
                 // (~64KB), which previously meant a large backlog lost EVERYTHING rather
                 // than the tail. Sending the newest slice guarantees the payload stays
@@ -1926,7 +1995,7 @@ define(['core/ajax'], function(Ajax) {
                     },
                 }]);
                 var beaconUrl = M.cfg.wwwroot + '/lib/ajax/service.php?sesskey=' + M.cfg.sesskey;
-                // sendBeacon() returns true when the user agent accepted the request.
+                // SendBeacon() returns true when the user agent accepted the request.
                 // It returns false if the payload is too large or the API is unavailable.
                 if (navigator.sendBeacon(beaconUrl, new Blob([payload], {type: 'application/json'}))) {
                     return; // Beacon accepted  -  delivery is guaranteed by the browser.
@@ -1938,7 +2007,7 @@ define(['core/ajax'], function(Ajax) {
         });
     };
 
-    // v1.2.219: Exposed for completeness so a host page can stop the tracker
+    // V1.2.219: Exposed for completeness so a host page can stop the tracker
     // deterministically rather than relying on navigation.
     var destroy = function() {
         state.timers.forEach(function(id) {

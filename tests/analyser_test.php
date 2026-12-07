@@ -18,6 +18,7 @@ namespace plagiarism_essayguard;
 
 use plagiarism_essayguard\local\service\analyser;
 
+#[\PHPUnit\Framework\Attributes\CoversClass(\plagiarism_essayguard\local\service\analyser::class)]
 /**
  * Unit tests for the behavioural score engine.
  *
@@ -37,7 +38,6 @@ use plagiarism_essayguard\local\service\analyser;
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  * @covers     \plagiarism_essayguard\local\service\analyser
  */
-#[\PHPUnit\Framework\Attributes\CoversClass(\plagiarism_essayguard\local\service\analyser::class)]
 final class analyser_test extends \advanced_testcase {
     /** @var int The student the fixtures belong to. */
     public const USERID = 501;

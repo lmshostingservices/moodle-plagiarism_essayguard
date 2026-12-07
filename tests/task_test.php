@@ -25,6 +25,9 @@ use plagiarism_essayguard\task\cleanup;
 use plagiarism_essayguard\task\refresh_licence;
 use plagiarism_essayguard\task\rescore_pending;
 
+#[\PHPUnit\Framework\Attributes\CoversClass(\plagiarism_essayguard\task\cleanup::class)]
+#[\PHPUnit\Framework\Attributes\CoversClass(\plagiarism_essayguard\task\rescore_pending::class)]
+#[\PHPUnit\Framework\Attributes\CoversClass(\plagiarism_essayguard\task\refresh_licence::class)]
 /**
  * Tests for the three Essay Guard scheduled tasks.
  *
@@ -39,9 +42,6 @@ use plagiarism_essayguard\task\rescore_pending;
  * @covers     \plagiarism_essayguard\task\rescore_pending
  * @covers     \plagiarism_essayguard\task\refresh_licence
  */
-#[\PHPUnit\Framework\Attributes\CoversClass(\plagiarism_essayguard\task\cleanup::class)]
-#[\PHPUnit\Framework\Attributes\CoversClass(\plagiarism_essayguard\task\rescore_pending::class)]
-#[\PHPUnit\Framework\Attributes\CoversClass(\plagiarism_essayguard\task\refresh_licence::class)]
 final class task_test extends \advanced_testcase {
     use \essayguard_test_helper;
 

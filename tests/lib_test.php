@@ -21,6 +21,11 @@ defined('MOODLE_INTERNAL') || die();
 global $CFG;
 require_once($CFG->dirroot . '/plagiarism/essayguard/lib.php');
 
+#[\PHPUnit\Framework\Attributes\CoversFunction('plagiarism_essayguard_config_int')]
+#[\PHPUnit\Framework\Attributes\CoversFunction('plagiarism_essayguard_supports_mod')]
+#[\PHPUnit\Framework\Attributes\CoversFunction('plagiarism_essayguard_pref_never_writable')]
+#[\PHPUnit\Framework\Attributes\CoversFunction('plagiarism_essayguard_user_preferences')]
+#[\PHPUnit\Framework\Attributes\CoversFunction('plagiarism_essayguard_render_badge')]
 /**
  * Unit tests for the library helpers that carry decision logic.
  *
@@ -37,11 +42,6 @@ require_once($CFG->dirroot . '/plagiarism/essayguard/lib.php');
  * @covers     ::plagiarism_essayguard_user_preferences
  * @covers     ::plagiarism_essayguard_render_badge
  */
-#[\PHPUnit\Framework\Attributes\CoversFunction('plagiarism_essayguard_config_int')]
-#[\PHPUnit\Framework\Attributes\CoversFunction('plagiarism_essayguard_supports_mod')]
-#[\PHPUnit\Framework\Attributes\CoversFunction('plagiarism_essayguard_pref_never_writable')]
-#[\PHPUnit\Framework\Attributes\CoversFunction('plagiarism_essayguard_user_preferences')]
-#[\PHPUnit\Framework\Attributes\CoversFunction('plagiarism_essayguard_render_badge')]
 final class lib_test extends \advanced_testcase {
     /**
      * A never-saved setting reads as bool false, not null and not the empty string.

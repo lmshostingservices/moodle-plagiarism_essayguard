@@ -1,5 +1,16 @@
 # Changelog
 
+## 2.0.3 - 2026-12-07
+
+Version: `2026120700`. No database changes.
+
+Code-quality release: passes Moodle's plugin checks (coding style, documentation comments, stylesheet and
+JavaScript). No changes to features or settings.
+
+- The privacy notice's shield icon is now a regular image file instead of an inline data URL.
+- The typing tracker's TinyMCE question-slot lookups were split into small documented helpers; they behave exactly
+  as before.
+
 ## 2.0.2 - 2026-11-05
 
 Version: `2026110500`. No database changes.

@@ -22,6 +22,8 @@ global $CFG;
 require_once($CFG->libdir . '/upgradelib.php');
 require_once($CFG->dirroot . '/plagiarism/essayguard/db/upgrade.php');
 
+#[\PHPUnit\Framework\Attributes\CoversFunction('xmldb_plagiarism_essayguard_upgrade')]
+#[\PHPUnit\Framework\Attributes\CoversFunction('plagiarism_essayguard_upgrade_repair_schema')]
 /**
  * Upgrade script structure and the 1.4.1 schema repair.
  *
@@ -31,8 +33,6 @@ require_once($CFG->dirroot . '/plagiarism/essayguard/db/upgrade.php');
  * @covers     ::xmldb_plagiarism_essayguard_upgrade
  * @covers     ::plagiarism_essayguard_upgrade_repair_schema
  */
-#[\PHPUnit\Framework\Attributes\CoversFunction('xmldb_plagiarism_essayguard_upgrade')]
-#[\PHPUnit\Framework\Attributes\CoversFunction('plagiarism_essayguard_upgrade_repair_schema')]
 final class upgrade_test extends \advanced_testcase {
     /**
      * Each version has exactly one upgrade block and exactly one savepoint, in

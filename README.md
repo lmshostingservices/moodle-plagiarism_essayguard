@@ -17,6 +17,16 @@
 
 ---
 
+## Summary
+
+Essay Guard measures how students write their essay answers in the browser and gives teachers privacy-safe evidence
+to review alongside the answer.
+
+## Description
+
+Essay Guard is a Moodle plagiarism plugin for quiz essays and assignments. The sections below explain what it
+measures, how the score is built, what data it stores and how to configure it.
+
 ## What It Does
 
 Essay Guard analyses **how students write**, not just what they submit. It captures typing behaviour in the browser and reports measurements across three classes of evidence:

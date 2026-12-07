@@ -22,6 +22,7 @@ global $CFG;
 require_once(__DIR__ . '/fixtures/essayguard_test_helper.php');
 require_once($CFG->dirroot . '/plagiarism/essayguard/lib.php');
 
+#[\PHPUnit\Framework\Attributes\CoversFunction('plagiarism_essayguard_get_links')]
 /**
  * Who can see a risk badge: the student for their own work, teachers for everyone.
  *
@@ -30,7 +31,6 @@ require_once($CFG->dirroot . '/plagiarism/essayguard/lib.php');
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  * @covers     ::plagiarism_essayguard_get_links
  */
-#[\PHPUnit\Framework\Attributes\CoversFunction('plagiarism_essayguard_get_links')]
 final class badge_visibility_test extends \advanced_testcase {
     use \essayguard_test_helper;
 

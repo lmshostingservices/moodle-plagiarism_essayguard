@@ -18,6 +18,7 @@ namespace plagiarism_essayguard;
 
 use plagiarism_essayguard\local\service\explainer;
 
+#[\PHPUnit\Framework\Attributes\CoversClass(\plagiarism_essayguard\local\service\explainer::class)]
 /**
  * Unit tests for the explanation engine.
  *
@@ -40,7 +41,6 @@ use plagiarism_essayguard\local\service\explainer;
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  * @covers     \plagiarism_essayguard\local\service\explainer
  */
-#[\PHPUnit\Framework\Attributes\CoversClass(\plagiarism_essayguard\local\service\explainer::class)]
 final class explainer_test extends \advanced_testcase {
     /**
      * A metric set on which no explanation rule fires.

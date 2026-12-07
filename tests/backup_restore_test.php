@@ -24,6 +24,8 @@ require_once($CFG->dirroot . '/backup/util/includes/backup_includes.php');
 require_once($CFG->dirroot . '/backup/util/includes/restore_includes.php');
 require_once($CFG->dirroot . '/course/lib.php');
 
+#[\PHPUnit\Framework\Attributes\CoversClass(\backup_plagiarism_essayguard_plugin::class)]
+#[\PHPUnit\Framework\Attributes\CoversClass(\restore_plagiarism_essayguard_plugin::class)]
 /**
  * The per-activity setting survives duplicate, backup and restore.
  *
@@ -33,8 +35,6 @@ require_once($CFG->dirroot . '/course/lib.php');
  * @covers     \backup_plagiarism_essayguard_plugin
  * @covers     \restore_plagiarism_essayguard_plugin
  */
-#[\PHPUnit\Framework\Attributes\CoversClass(\backup_plagiarism_essayguard_plugin::class)]
-#[\PHPUnit\Framework\Attributes\CoversClass(\restore_plagiarism_essayguard_plugin::class)]
 final class backup_restore_test extends \advanced_testcase {
     use \essayguard_test_helper;
 

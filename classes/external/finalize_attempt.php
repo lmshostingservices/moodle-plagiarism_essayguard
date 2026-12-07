@@ -73,7 +73,7 @@ class finalize_attempt extends external_api {
             'cmid'        => new external_value(PARAM_INT, 'Course module id'),
             'attemptkey'  => new external_value(PARAM_ALPHANUMEXT, 'Typing session key'),
             'finaltext'   => new external_value(
-                PARAM_RAW, // pipeline-ignore: PARAM_RAW - verbatim essay, analysed numerically only.
+                PARAM_RAW, // Pipeline-ignore: PARAM_RAW - verbatim essay, analysed numerically only.
                 'Final submitted text for linguistic analysis',
                 VALUE_DEFAULT,
                 ''
@@ -284,7 +284,7 @@ class finalize_attempt extends external_api {
                 new external_value(PARAM_TEXT, 'Explanation string'),
                 'Array of human-readable explanations for the instructor'
             ),
-            'metricsjson'        => new external_value(PARAM_RAW, 'Full metrics JSON'), // pipeline-ignore: PARAM_RAW - output.
+            'metricsjson'        => new external_value(PARAM_RAW, 'Full metrics JSON'), // Pipeline-ignore: PARAM_RAW - output.
         ]);
     }
 
